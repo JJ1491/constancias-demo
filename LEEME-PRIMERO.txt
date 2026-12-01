@@ -1,0 +1,3 @@
+IMPORTANTE: ABRE LEEME-GITHUB-PAGES.md.
+Esta version esta preparada para GitHub Pages y para verificacion publica de datos FICTICIOS mediante QR.
+No usar datos reales ni para documentos oficiales.

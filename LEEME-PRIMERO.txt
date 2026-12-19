@@ -1,3 +1,10 @@
-IMPORTANTE: ABRE LEEME-GITHUB-PAGES.md.
-Esta version esta preparada para GitHub Pages y para verificacion publica de datos FICTICIOS mediante QR.
-No usar datos reales ni para documentos oficiales.
+SISTEMACONSTANCIAS — VERSIÓN ESTÁTICA CON EMISIÓN MASIVA
+
+ABRE gestor.html en el mismo navegador donde capturaste los registros.
+Pestaña Constancias → Emisión masiva → Seleccionar todos → Generar constancias seleccionadas.
+Luego Imprimir último lote → Destino: Guardar como PDF; cada registro ocupa una hoja A4.
+La página pública solo ve los folios después de actualizar catalogo-publico.js en GitHub Pages.
+
+AVISO: formato visual inspirado en la referencia original, pero sin emblemas ni firmas oficiales.
+NO ES UN SISTEMA INSTITUCIONAL CERTIFICADO; no publica ni consulta antecedentes penales,
+no dispone de autenticación segura y NO DEBE UTILIZARSE PARA DATOS PERSONALES REALES.

@@ -2,3 +2,41 @@
 
 /* Complementos de publicación estática */
 #public-site-url{width:100%;max-width:780px;margin:.4rem 0 1rem}.wrap-any{overflow-wrap:anywhere;word-break:break-word;max-width:100%}.qr-caption{min-width:0}
+
+/* Nueva presentación documental A4, inspirada en la estructura general de la referencia,
+   sin emblemas, firmas ni certificaciones oficiales. */
+.batch-list{margin:15px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:300px;overflow:auto;border:1px solid #dde3e2;border-radius:6px;background:#fcfcfb}
+.batch-person{display:flex;gap:10px;align-items:center;padding:10px 13px;border-bottom:1px solid #eee;min-width:0;cursor:pointer}
+.batch-person input{width:18px;flex-shrink:0}.batch-person span{display:flex;flex-direction:column;min-width:0}.batch-person small{color:#697477}
+#batch-print{display:none}
+.certificate.institutional-layout{border:none;outline:1px solid #ddd;max-width:210mm;width:100%;min-height:285mm;margin:0 auto;padding:20mm 16mm 17mm;text-align:left;color:#1c2225;box-shadow:0 10px 30px #23232315; font-family:Arial,Helvetica,sans-serif;position:relative;background:white;overflow:hidden}
+.certificate.institutional-layout:before{content:none}
+.cert-top{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-bottom:30mm}
+.cert-logo{display:flex;align-items:center;gap:12px;color:#5a2234}
+.cert-symbol{display:grid;place-items:center;width:47px;height:47px;border:2px solid #b89d65;border-radius:100%;font:700 19px Georgia,serif;color:#612d3d}
+.cert-logo span:last-child{display:flex;flex-direction:column}.cert-logo strong{font-size:19px;line-height:1.3}.cert-logo small{color:#7a686b;font-size:10px}
+.cert-identity{font-size:11px;display:flex;flex-direction:column;gap:12px;text-align:right;min-width:205px;color:#2c3033}
+.cert-address{font-size:15px;font-weight:bold;margin-bottom:17px}
+.certificate.institutional-layout h2{font-family:Arial,Helvetica,sans-serif;font-size:23px;letter-spacing:.03em;text-align:center;font-weight:600;margin:16px 0 32px;color:#151719}
+.cert-body{font-size:12.8px;text-align:justify;line-height:1.9}
+.cert-body p{margin:0 0 15px}.cert-body .cert-name{font-size:15px;font-weight:700;text-align:center;line-height:1.5;margin:16px 0}
+.cert-attention{position:absolute;top:192mm;left:16mm;font-size:12.5px;display:flex;flex-direction:column;gap:4px;max-width:90mm}.cert-attention strong{font-size:13px}.cert-attention small{font-size:10px;color:#666}
+.cert-bottom{position:absolute;bottom:24mm;left:16mm;right:16mm;display:flex;align-items:center;gap:16px}.cert-bottom-brand{display:flex;flex-direction:column;align-items:center;gap:9px;margin-right:15px}.cert-bottom-brand small{text-align:center;font-size:9px;color:#666}.bottom-symbol{width:83px;height:83px;font-size:30px}
+.cert-qr{padding:4px;background:white;border:1px solid #ddd;line-height:0;min-width:128px;min-height:128px;display:grid;place-items:center}.cert-qr canvas{width:120px;height:120px}.cert-qr-description{font-size:10px;display:flex;flex-direction:column;gap:6px;min-width:0;max-width:220px}.cert-qr-description small{word-break:break-all;font-size:8px;color:#666}
+.cert-foot{position:absolute;bottom:9mm;left:16mm;right:16mm;border-top:3px solid #7c2845;padding-top:5px;color:#82384e;display:flex;flex-direction:column;gap:3px;font-size:9px}.cert-foot strong{letter-spacing:.02em}.cert-foot span{font-size:8px;color:#676767}
+@media(max-width:720px){.batch-list{grid-template-columns:1fr}.certificate.institutional-layout{padding:16mm 8mm;min-height:270mm}.cert-identity{min-width:140px;font-size:9px}.cert-logo strong{font-size:14px}}
+@media print{
+  @page{size:A4;margin:0}
+  body{margin:0;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #page-emitir{display:block!important}
+  #page-emitir>.surface,#page-emitir>.section-head,.document-toolbar{display:none!important}
+  #batch-print{display:none!important}
+  body.print-batch #document-panel{display:none!important}
+  body.print-batch #batch-print{display:block!important}
+  body.print-batch #batch-print .certificate{break-after:page;page-break-after:always}
+  body.print-batch #batch-print .certificate:last-child{break-after:auto;page-break-after:auto}
+  .certificate.institutional-layout{box-shadow:none;outline:none;margin:0;width:210mm;height:297mm;min-height:297mm;max-height:297mm;padding:20mm 16mm 17mm;border:0!important;break-inside:avoid;page-break-inside:avoid}
+  .document-panel{margin:0!important;display:block!important;max-width:none!important}
+  #printable-document{display:block!important}
+  #page-emitir #document-panel[hidden]{display:none!important}
+}

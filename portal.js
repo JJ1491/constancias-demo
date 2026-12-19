@@ -6,9 +6,18 @@ function qrCanvas(payload){if(typeof DemoQRMatrix!=='function')throw new Error('
 function validFolio(v){return /^[A-Z0-9][A-Z0-9-]{2,59}$/.test(v);}
 function verifyUrl(folio){return new URL('verificar.html?folio='+encodeURIComponent(folio),new URL('./',document.baseURI)).href;}
 if($('lookup-form')){
- $('lookup-form').addEventListener('submit',e=>{e.preventDefault();const folio=$('folio').value.trim().toUpperCase();if(!validFolio(folio)){alert('Escribe un folio de ejemplo válido.');return;}location.href='verificar.html?folio='+encodeURIComponent(folio);});
- const link=verifyUrl('DEMO-2026-0001');$('demo-link').textContent=link;
- try{$('demo-qr').append(qrCanvas(link));}catch(e){$('demo-qr').textContent=e.message;}
+ $('lookup-form').addEventListener('submit',e=>{e.preventDefault();const folio=$('folio').value.trim().toUpperCase();if(!validFolio(folio)){alert('Escribe un folio válido.');return;}location.href='verificar.html?folio='+encodeURIComponent(folio);});
+ const first=window.SC_PUBLIC_CATALOG?.records?.find(r=>r&&validFolio(String(r.folio||'')));
+ if(first){
+   const link=verifyUrl(String(first.folio));$('demo-link').textContent=link;
+   $('open-demo').href=link;$('open-demo').removeAttribute('aria-disabled');
+   try{$('demo-qr').append(qrCanvas(link));}catch(e){$('demo-qr').textContent=e.message;}
+ }else{
+   $('demo-qr').textContent='Sin folios públicos todavía';
+   $('demo-link').textContent='Publica catalogo-publico.js desde el gestor';
+   $('open-demo').hidden=true;
+ }
+
 }
 if($('verification')){
  const container=$('verification');
@@ -19,15 +28,15 @@ if($('verification')){
  else if(!catalog||catalog.version!==1||!Array.isArray(catalog.records))reason='El catálogo público no está disponible o tiene un formato incorrecto.';
  else{record=catalog.records.find(r=>r&&String(r.folio||'').toUpperCase()===folio)||null;if(!record)reason='Este folio no aparece en el catálogo público publicado. Si acabas de crearlo, reemplaza catalogo-publico.js en GitHub y espera su actualización.';}
  const section=text('section','',reason?'result error':'result');
- const head=text('div','', 'result-head');head.append(text('div',reason?'SIN COINCIDENCIA':'REGISTRO DEMOSTRATIVO','kicker'));
- head.append(text('h2',reason?'Folio no encontrado':record.estado==='VIGENTE'?'Constancia de prueba encontrada':'Constancia de prueba no vigente'));
- head.append(text('p',reason||'Los datos mostrados proceden del archivo público catalogo-publico.js. No son una certificación oficial.'));
+ const head=text('div','', 'result-head');head.append(text('div',reason?'SIN COINCIDENCIA':'REGISTRO PUBLICADO','kicker'));
+ head.append(text('h2',reason?'Folio no encontrado':record.estado==='VIGENTE'?'Registro encontrado':'Registro no vigente'));
+ head.append(text('p',reason||'Los datos proceden de un archivo público editable y no acreditan validez institucional.'));
  section.append(head);
  if(record){const status=text('span',String(record.estado||'SIN ESTADO'),record.estado==='VIGENTE'?'status':'status bad');const rows=document.createElement('dl');rows.className='rows';
- const values=[['Folio',record.folio],['Nombre de demostración',record.nombre],['Código de demostración',record.codigo],['Fecha',record.fecha],['Estado',status]];
+ const values=[['Folio',record.folio],['Nombre publicado',record.nombre],['Código de registro',record.codigo],['Fecha',record.fecha],['Estado',status]];
  for(const [key,v] of values){const row=document.createElement('div');row.append(text('dt',key));const dd=document.createElement('dd');if(v instanceof Element)dd.append(v);else dd.textContent=String(v??'');row.append(dd);rows.append(row);}
  section.append(rows);
- const notice=text('p','Registro público de prueba: no se muestran CURP, contraseñas, datos de autenticación ni información confidencial.','notice');notice.style.margin='18px 22px 22px';section.append(notice);
+ const notice=text('p','No se publican CURP ni contraseñas. La información de este catálogo es pública y puede ser modificada por el propietario del repositorio.','notice');notice.style.margin='18px 22px 22px';section.append(notice);
  }
  container.append(section);
 }
